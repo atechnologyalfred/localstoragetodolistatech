@@ -12,7 +12,7 @@
     rel="stylesheet">
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="src/output.css">
 </head>
 
 <body class="">
@@ -25,11 +25,11 @@
     <!-- <div class="w-100 bg-red-500">info</div> -->
 
     <main class="flex-1 p-4 ">
-      <form class="bg-white shadow-md flex justify-end ">
+      <form class=" px-2 flex justify-end ">
         <input id="description"
-          class=" px-4 py-2 rounded-l-0  border border-[#ccc]  border-1 border-r-0 focus:outline-[#2563eb22] flex-1"
+          class="  px-4 py-2 rounded-l-0  border border-[#ccc]  border-1 border-r-0 focus:outline-[#2563eb22] flex-1"
           type="text" placeholder="describe your task...">
-        <button class=" bg-[#16a34a] text-white px-2 font-bold border-l-0 cursor-pointer hover:opacity-[0.8] rounded-r-full border border-[#ccc]  border-1 " id="btn">ADD</button>
+        <button class=" bg-[#16a34a] text-white px-2  font-bold border-l-0 cursor-pointer hover:opacity-[0.8] rounded-r-full border   border-1 " id="btn">ADD</button>
       </form>
       <div class="h-[30%] p-4">
         <h2 class="uppercase font-bold tracking-wider text-xl text-left">List of your todos</h2>
@@ -54,8 +54,8 @@
 
 
   <div
-    class="absolute md:top-30 md:left-18 w-12 flex items-center justify-center right-10 top-10 cursor-pointer hover:bg-stone-100 hover:scale-112 ">
-    <span class="font-semibold  " id="sort">sort &DownArrow;</span>
+    class="absolute md:top-30 md:left-18  flex items-center justify-center left-8 top-14 cursor-pointer hover:bg-[#2563eb] hover:scale-112 ">
+    <span class="font-semibold text-[#2563eb] tracking-wide " id="sort">sort &DownArrow;</span>
   </div>
 
   <script src="script.js"></script>

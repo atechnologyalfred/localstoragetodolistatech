@@ -15,21 +15,20 @@ btn.addEventListener('click', function (e) {
     alert("Please enter value");
     return
   }
-
-  if(isEditing) {
-    todos = todos.map(todo=> todo.id === editingId ? {...todo, ...todoDes} : todo )
-    desc(todos);
+  console.log(editingId)
+  if (isEditing) {
+    todos = todos.map(todo => todo.id === editingId ? { ...todo, ...todoDes } : todo)
     isEditing = false;
     editingId = null;
+    console.log
     btn.textContent = 'ADD'
-  }  else {
-    saveTodos({...todoDes, date: new Date().toDateString(), id: Date.now()})
-    desc(todos);
+  } else {
+    todos.push({ ...todoDes, date: new Date().toDateString(), id: Date.now() })
   }
-  
-    localStorage.setItem('todos', JSON.stringify(todos));
-    desc(todos);
-    form.reset()
+
+  localStorage.setItem('todos', JSON.stringify(todos));
+  desc(todos);
+  form.reset()
 
 })
 
@@ -55,42 +54,40 @@ function desc(items) {
 }
 
 
-function saveTodos(todo) {
-  todos.push(todo);
-  localStorage.setItem('todos', JSON.stringify(todos))
-}
 
-
-tbody.addEventListener('click', (e)=> {
+tbody.addEventListener('click', (e) => {
   // delete functionality
   const isDeleteButton = e.target.name === 'trash-outline'
-  if(isDeleteButton){
+  if (isDeleteButton) {
     const index = +(e.target.dataset.delete);
-     todos = todos.filter(todo=>todo.id !== index)
-     const yes = confirm("Are you sure ?")
-     if(!yes) return
+    todos = todos.filter(todo => todo.id !== index)
+    const yes = confirm("Are you sure ?")
+    if (!yes) return
     localStorage.setItem('todos', JSON.stringify(todos));
     desc(todos);
   }
 
-   //edit functionality
-   const isEdit = e.target.name === 'create'
-    if(isEdit){
+  //edit functionality
+  const isEdit = e.target.name === 'create'
+  if (isEdit) {
     const description = document.querySelector('#description');
-      const editingId = +(e.target.dataset.index);
-      const currentTodo = todos.find(todo=> todo.id === editingId);
-      description.value = currentTodo.description;
-      btn.textContent = 'Update'
-      isEditing = true;
-      
-    }
+     editingId = +(e.target.dataset.index);
+    const currentTodo = todos.find(todo => todo.id === editingId);
+    description.value = currentTodo.description;
+    btn.textContent = 'Update'
+    isEditing = true;
+
+  }
 
 })
 
 let sorted = true;
-sort.addEventListener('click', ()=> {
- const sortTodos = sorted  ?  todos.sort((a,b)=> a.description.localeCompare(b.description)) : 
-                    todos.sort((a,b)=> b.description.localeCompare(a.description))
- sorted = !sorted;
-desc(sortTodos)
+sort.addEventListener('click', () => {
+  const sortTodos = sorted ? todos.sort((a, b) => a.description.localeCompare(b.description)) :
+    todos.sort((a, b) => b.description.localeCompare(a.description))
+  sorted = !sorted;
+  desc(sortTodos)
 })
+
+
+
